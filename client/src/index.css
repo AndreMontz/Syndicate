@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    background:
+      radial-gradient(ellipse at top right, #1a103e 0%, transparent 55%),
+      radial-gradient(ellipse at bottom left, #052237 0%, transparent 55%),
+      #05060a;
+    color: #cfd6e4;
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0b0e16; }
+  ::-webkit-scrollbar-thumb { background: #1d2335; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2a3147; }
+}
+
+@layer components {
+  .panel {
+    @apply bg-panel/80 border border-edge rounded-md backdrop-blur-sm;
+  }
+  .panel-glow {
+    @apply panel shadow-glow;
+  }
+  .btn {
+    @apply px-3 py-1.5 rounded border border-edge bg-panel/60 hover:bg-panel hover:border-accent/60 transition text-sm uppercase tracking-wide;
+  }
+  .btn-primary {
+    @apply btn border-accent/60 bg-accent/10 text-accent hover:bg-accent/20;
+  }
+  .btn-danger {
+    @apply btn border-danger/60 bg-danger/10 text-danger hover:bg-danger/20;
+  }
+  .btn-purple {
+    @apply btn border-accent2/60 bg-accent2/10 text-accent2 hover:bg-accent2/20;
+  }
+  .input {
+    @apply bg-bg/80 border border-edge rounded px-3 py-1.5 outline-none focus:border-accent/70 text-sm w-full;
+  }
+  .label {
+    @apply text-xs uppercase tracking-widest text-muted;
+  }
+  .chip {
+    @apply px-2 py-0.5 text-[10px] uppercase tracking-wider rounded border;
+  }
+  .scanline-bg {
+    background-image:
+      linear-gradient(transparent 0%, transparent 50%, rgba(34,211,238,0.04) 50%, transparent 100%);
+    background-size: 100% 4px;
+    animation: scanline 8s linear infinite;
+    pointer-events: none;
+  }
+  .h1 {
+    @apply text-xl font-bold tracking-wider text-ink;
+  }
+  .h2 {
+    @apply text-sm uppercase tracking-widest text-muted mb-2;
+  }
+  .glitch-title {
+    text-shadow: 0 0 10px #22d3ee88, 0 0 1px #fff;
+    letter-spacing: 0.18em;
+  }
+}
+
+.rarity-common { color: #9ca3af; border-color: #9ca3af55; }
+.rarity-uncommon { color: #22c55e; border-color: #22c55e88; }
+.rarity-rare { color: #3b82f6; border-color: #3b82f688; }
+.rarity-epic { color: #a855f7; border-color: #a855f788; }
+.rarity-legendary { color: #f59e0b; border-color: #f59e0b88; text-shadow: 0 0 6px #f59e0b66;}
+.rarity-mythic { color: #ec4899; border-color: #ec489988; text-shadow: 0 0 8px #ec489966;}
+.rarity-unique { color: #ef4444; border-color: #ef444488; text-shadow: 0 0 8px #ef444466;}
